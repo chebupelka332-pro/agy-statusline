@@ -3,6 +3,7 @@
 [English](README.md) | [Русский](README.ru.md)
 
 [![CI](https://github.com/chebupelka332-pro/agy-statusline/actions/workflows/ci.yml/badge.svg)](https://github.com/chebupelka332-pro/agy-statusline/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/chebupelka332-pro/agy-statusline)](https://github.com/chebupelka332-pro/agy-statusline/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 Fast, lightweight Rust status line for [Antigravity CLI (`agy`)](https://antigravity.google).
@@ -24,6 +25,25 @@ Fast, lightweight Rust status line for [Antigravity CLI (`agy`)](https://antigra
 - **Zero Nerd Font dependency:** uses standard Unicode glyphs and 24-bit TrueColor ANSI escape sequences.
 
 ## Installation
+
+### Pre-built binaries (Recommended)
+
+Download the latest archive for **Linux**, **Windows**, or **macOS** from [GitHub Releases](https://github.com/chebupelka332-pro/agy-statusline/releases/latest):
+
+- **Linux (`x86_64`, static musl):**
+  ```bash
+  mkdir -p ~/.gemini/antigravity-cli
+  tar -xzf agy-statusline-*-x86_64-unknown-linux-musl.tar.gz
+  cp agy-statusline-*-x86_64-unknown-linux-musl/agy-statusline ~/.gemini/antigravity-cli/
+  chmod +x ~/.gemini/antigravity-cli/agy-statusline
+  ```
+- **Windows (`x86_64`, PowerShell):**
+  ```powershell
+  Expand-Archive agy-statusline-*-x86_64-pc-windows-msvc.zip -DestinationPath .
+  New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.gemini\antigravity-cli" | Out-Null
+  Copy-Item agy-statusline-*-x86_64-pc-windows-msvc\agy-statusline.exe "$env:USERPROFILE\.gemini\antigravity-cli\"
+  ```
+- **macOS (`aarch64` / `x86_64`):** extract the `.tar.gz` archive and copy `agy-statusline` to `~/.gemini/antigravity-cli/`.
 
 ### Via Cargo
 
@@ -53,7 +73,7 @@ chmod +x ~/.gemini/antigravity-cli/agy-statusline
 
 ## Antigravity CLI Configuration
 
-Add `statusLine` to `~/.gemini/antigravity-cli/settings.json`:
+Add `statusLine` to `~/.gemini/antigravity-cli/settings.json` (on Windows: `%USERPROFILE%\.gemini\antigravity-cli\settings.json`):
 
 ```json
 {
@@ -65,7 +85,7 @@ Add `statusLine` to `~/.gemini/antigravity-cli/settings.json`:
 }
 ```
 
-If you installed via `cargo install` and `~/.cargo/bin` is on your `PATH`, you can set `"command": "agy-statusline"`.
+On Windows, point `"command"` to `C:/Users/<you>/.gemini/antigravity-cli/agy-statusline.exe` (or `agy-statusline.exe` if it is on your `PATH`). If you installed via `cargo install` and `~/.cargo/bin` is on your `PATH`, you can set `"command": "agy-statusline"`.
 
 ## Quick Manual Test
 
